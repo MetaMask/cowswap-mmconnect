@@ -9,6 +9,14 @@ on:
 jobs:
   cla:
     runs-on: ubuntu-latest
+    # least-privilege token scope for the CLA workflow. pull_request_target
+    # inherits the repo-default token permissions, so set them explicitly: this
+    # job only reads members, writes the cla-signatures branch, and posts
+    # comments — it must not be able to push arbitrary code.
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
     steps:
       - name: 'Get Team Members'
         id: team
