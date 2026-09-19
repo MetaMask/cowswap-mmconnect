@@ -3,6 +3,7 @@ import React, { JSX } from 'react'
 import Image from 'next/image'
 
 import { formatUSDPrice } from 'util/formatUSDPrice'
+import { stripHtmlTags } from 'util/stripHTMLTags'
 
 import {
   Wrapper,
@@ -180,7 +181,10 @@ export function TokenDetails({ token }: TokenDetailProps): JSX.Element {
           <h1>
             About {name} ({symbol}) token
           </h1>
-          <div dangerouslySetInnerHTML={{ __html: description }}></div>
+          {/* `description` is token metadata fetched from external APIs; rendering
+              it as raw HTML would allow stored XSS. Normalize it to plain text
+              first — React escapes the text child regardless. */}
+          <div>{stripHtmlTags(description ?? '')}</div>
 
           <br />
           <br />
